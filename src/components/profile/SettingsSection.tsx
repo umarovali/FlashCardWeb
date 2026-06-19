@@ -1,0 +1,57 @@
+'use client'
+
+import { useState } from 'react'
+import { Switch, List } from 'antd-mobile'
+import { FiBell, FiGlobe, FiSun, FiMoon } from 'react-icons/fi'
+
+export default function SettingsSection() {
+  const [notifications, setNotifications] = useState(true)
+  const [darkMode, setDarkMode] = useState(false)
+  const [lang] = useState<'RU' | 'KG' | 'UZ'>('RU')
+
+  return (
+    <div
+      className="bg-white rounded-2xl overflow-hidden"
+      style={{ boxShadow: '0 4px 16px rgba(74,63,160,0.07)' }}
+    >
+      <p className="text-xs text-gray-400 uppercase tracking-widest px-4 pt-4 pb-2">
+        Настройки
+      </p>
+      <List>
+        <List.Item
+          prefix={<FiBell style={{ color: '#4A3FA0', fontSize: 17 }} />}
+          extra={
+            <Switch
+              checked={notifications}
+              onChange={setNotifications}
+              style={{ '--height': '22px', '--width': '40px' } as React.CSSProperties}
+            />
+          }
+        >
+          Уведомления
+        </List.Item>
+        <List.Item
+          prefix={<FiGlobe style={{ color: '#4A3FA0', fontSize: 17 }} />}
+          extra={<span className="text-sm text-[#4A3FA0] font-medium">{lang}</span>}
+        >
+          Язык перевода
+        </List.Item>
+        <List.Item
+          prefix={darkMode
+            ? <FiMoon style={{ color: '#4A3FA0', fontSize: 17 }} />
+            : <FiSun style={{ color: '#4A3FA0', fontSize: 17 }} />
+          }
+          extra={
+            <Switch
+              checked={darkMode}
+              onChange={setDarkMode}
+              style={{ '--height': '22px', '--width': '40px' } as React.CSSProperties}
+            />
+          }
+        >
+          {darkMode ? 'Тёмная тема' : 'Светлая тема'}
+        </List.Item>
+      </List>
+    </div>
+  )
+}
