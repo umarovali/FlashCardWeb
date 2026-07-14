@@ -3,11 +3,14 @@
 import { useState } from 'react'
 import { Switch, List } from 'antd-mobile'
 import { FiBell, FiGlobe, FiSun, FiMoon } from 'react-icons/fi'
+import { useTheme } from 'next-themes'
 
 export default function SettingsSection() {
   const [notifications, setNotifications] = useState(true)
-  const [darkMode, setDarkMode] = useState(false)
   const [lang] = useState<'RU' | 'KG' | 'UZ'>('RU')
+  const { theme, setTheme } = useTheme()
+
+  const isDark = theme === 'dark'
 
   return (
     <div
@@ -37,19 +40,19 @@ export default function SettingsSection() {
           Язык перевода
         </List.Item>
         <List.Item
-          prefix={darkMode
+          prefix={isDark
             ? <FiMoon style={{ color: '#4A3FA0', fontSize: 17 }} />
             : <FiSun style={{ color: '#4A3FA0', fontSize: 17 }} />
           }
           extra={
             <Switch
-              checked={darkMode}
-              onChange={setDarkMode}
+              checked={isDark}
+              onChange={(val) => setTheme(val ? 'dark' : 'light')}
               style={{ '--height': '22px', '--width': '40px' } as React.CSSProperties}
             />
           }
         >
-          {darkMode ? 'Тёмная тема' : 'Светлая тема'}
+          {isDark ? 'Тёмная тема' : 'Светлая тема'}
         </List.Item>
       </List>
     </div>

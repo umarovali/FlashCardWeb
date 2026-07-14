@@ -28,9 +28,6 @@ export default function ProfileHeader({
       <div className="absolute top-4 right-32 w-16 h-16 rounded-full bg-white/5" />
 
       <div className="flex justify-between items-center gap-4 relative z-10">
-        {/* Аватар слева */}
-
-        {/* Инфо справа */}
         <div className="flex flex-col gap-1">
           <p className="text-white/60 text-xs uppercase tracking-widest">
             Профиль

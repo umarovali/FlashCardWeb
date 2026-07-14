@@ -13,8 +13,8 @@ export default function UserHeader({ name }: UserHeaderProps) {
   return (
     <div className="flex items-center justify-between px-5 pt-5 pb-4">
       <div>
-        <p className="text-xs text-gray-400 capitalize">{date}</p>
-        <h1 className="text-xl font-bold text-[#26215C] mt-0.5 font-jakarta">
+        <p className="text-xs text-gray-400 dark:text-[#6B6880] capitalize">{date}</p>
+        <h1 className="text-xl font-bold text-[#26215C] dark:text-[#E8E6FF] mt-0.5 font-jakarta">
           Привет, {name}! 👋
         </h1>
       </div>

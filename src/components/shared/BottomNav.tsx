@@ -15,7 +15,7 @@ export default function BottomNav() {
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-50">
-      <div className="relative bg-white border-t border-gray-100">
+      <div className="relative bg-white dark:bg-[#1C1A2E] border-t border-gray-100 dark:border-[#2A2840]">
         <div className="absolute -top-5 left-1/2 -translate-x-1/2 z-10">
           <div
             className="w-15 h-15 rounded-full bg-violet-600 flex items-center justify-center cursor-pointer 

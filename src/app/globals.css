@@ -1,11 +1,17 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 html,
 body {
   background-color: #f5f4fc;
   min-height: 100%;
   overflow-x: hidden;
   font-family: var(--font-poppins), sans-serif;
+}
+
+.dark body {
+  background-color: #13111F;
 }
 
 .font-jakarta {
