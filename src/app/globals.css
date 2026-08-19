@@ -10,10 +10,43 @@ body {
   font-family: var(--font-poppins), sans-serif;
 }
 
+body::-webkit-scrollbar {
+  display: none;
+}
+
 .dark body {
   background-color: #13111F;
 }
 
 .font-jakarta {
   font-family: var(--font-jakarta), sans-serif;
+}
+
+.dark .adm-list-body {
+  background-color: #1C1A2E !important;
+}
+
+.dark .adm-list-item {
+  background-color: #1C1A2E !important;
+}
+
+.dark .adm-list-item-content {
+  border-color: #2A2840 !important;
+}
+
+.dark .adm-list-item-content-main {
+  color: #E8E6FF !important;
+}
+
+.dark .adm-list-body-inner {
+  background-color: #1C1A2E !important;
+}
+
+.dark .adm-list-item-content {
+  border-color: #2A2840 !important;
+}
+
+.dark .adm-list-body {
+  border-top: 1px solid #2A2840 !important;
+  border-bottom: 1px solid #2A2840 !important;
 }

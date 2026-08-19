@@ -1,0 +1,40 @@
+{
+  "home": {
+    "greeting": "Salom, {{name}}!",
+    "progress": "Mening taraqqiyotim",
+    "words": "O'rganilgan so'zlar",
+    "cards": "Kartochkalar",
+    "streak": "Ketma-ket kunlar",
+    "recentSets": "So'nggi to'plamlar",
+    "noCards": "Hozircha kartochkalar yo'q",
+    "startHint": "Boshlash uchun kamerani bosing"
+  },
+  "profile": {
+    "title": "Profil",
+    "firstName": "Ism",
+    "lastName": "Familiya",
+    "phone": "Telefon",
+    "editProfile": "Profilni tahrirlash",
+    "account": "Akkaunt",
+    "currentPlan": "Joriy reja",
+    "free": "Bepul",
+    "upgrade": "Yaxshilash",
+    "settings": "Sozlamalar",
+    "notifications": "Bildirishnomalar",
+    "language": "Tarjima tili",
+    "darkTheme": "Qorong'u mavzu",
+    "lightTheme": "Yorug' mavzu",
+    "info": "Ma'lumot",
+    "about": "Ilova haqida",
+    "faq": "Ko'p so'raladigan savollar",
+    "contact": "Biz bilan bog'lanish",
+    "logout": "Akkauntdan chiqish",
+    "registeredAt": "{{date}} dan beri"
+  },
+  "nav": {
+    "home": "Bosh sahifa",
+    "learn": "O'rganish",
+    "cards": "Kartochkalar",
+    "profile": "Profil"
+  }
+}

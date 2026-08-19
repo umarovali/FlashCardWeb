@@ -6,6 +6,7 @@ import SubscriptionCard from '@/components/profile/SubscriptionCard'
 import SettingsSection from '@/components/profile/SettingsSection'
 import InfoSection from '@/components/profile/InfoSection'
 import { FiLogOut } from 'react-icons/fi'
+import { useTranslation } from 'react-i18next'
 
 const user = {
   firstName: 'Али',
@@ -16,8 +17,10 @@ const user = {
 }
 
 export default function ProfilePage() {
+  const { t } = useTranslation()
+
   return (
-    <div className="min-h-screen pb-24">
+    <div className="min-h-screen bg-[#F5F4FC] dark:bg-[#13111F] pb-24">
       <ProfileHeader
         firstName={user.firstName}
         lastName={user.lastName}
@@ -25,7 +28,6 @@ export default function ProfilePage() {
         registeredAt={user.registeredAt}
         avatar={user.avatar}
       />
-
       <div className="px-5 mt-5 flex flex-col gap-4">
         <AccountSection
           firstName={user.firstName}
@@ -35,14 +37,13 @@ export default function ProfilePage() {
         <SubscriptionCard />
         <SettingsSection />
         <InfoSection />
-
         <button
-          className="w-full py-3.5 rounded-2xl text-red-500 font-semibold bg-white flex items-center justify-center gap-2 mb-4"
+          className="w-full py-3.5 rounded-2xl text-red-500 font-semibold bg-white dark:bg-[#1C1A2E] flex items-center justify-center gap-2 mb-4"
           style={{ boxShadow: '0 4px 16px rgba(74,63,160,0.07)' }}
           onClick={() => {}}
         >
-          <FiLogOut style={{ fontSize: 17 }} />
-          Выйти из аккаунта
+          <FiLogOut size={17} />
+          {t('profile.logout')}
         </button>
       </div>
     </div>
