@@ -1,23 +1,22 @@
-import { useEffect, useState } from "react";
+'use client'
 
-export function useAnimatedNumber(target: number, duration = 2000) {
-  const [count, setCount] = useState(0);
+import { useEffect, useRef, useState } from 'react'
+import { animate } from 'motion'
+
+/** Плавно «докручивает» число до нового значения (анимация из пакета motion) */
+export function useAnimatedNumber(target: number, duration = 1.2) {
+  const [value, setValue] = useState(0)
+  const from = useRef(0)
 
   useEffect(() => {
-    if (target === 0) return;
-    let start = 0;
-    const step = Math.ceil(target / (duration / 16));
-    const timer = setInterval(() => {
-      start += step;
-      if (start >= target) {
-        setCount(target);
-        clearInterval(timer);
-      } else {
-        setCount(start);
-      }
-    }, 16);
-    return () => clearInterval(timer);
-  }, [target, duration]);
+    const controls = animate(from.current, target, {
+      duration,
+      ease: 'easeOut',
+      onUpdate: (v) => setValue(Math.round(v)),
+    })
+    from.current = target
+    return () => controls.stop()
+  }, [target, duration])
 
-  return count;
+  return value
 }

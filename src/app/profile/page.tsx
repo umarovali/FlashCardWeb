@@ -1,51 +1,126 @@
 'use client'
 
-import ProfileHeader from '@/components/profile/ProfileHeader'
-import AccountSection from '@/components/profile/AccountSection'
-import SubscriptionCard from '@/components/profile/SubscriptionCard'
-import SettingsSection from '@/components/profile/SettingsSection'
-import InfoSection from '@/components/profile/InfoSection'
-import { FiLogOut } from 'react-icons/fi'
+import { useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { useQueryClient } from '@tanstack/react-query'
+import { Dialog, List, Toast } from 'antd-mobile'
 import { useTranslation } from 'react-i18next'
-
-const user = {
-  firstName: 'Али',
-  lastName: 'Умаров',
-  phone: '+996 700 123 456',
-  avatar: null,
-  registeredAt: '12 Января 2025',
-}
+import { FiAlertCircle, FiBookOpen, FiCreditCard, FiEdit2, FiInfo, FiLogOut, FiMail, FiMessageCircle, FiPhone, FiSmartphone, FiUser } from 'react-icons/fi'
+import { useMe } from '@/lib/queries'
+import { useAuth } from '@/store/auth'
+import { formatPhone } from '@/lib/format'
+import { Section } from '@/components/shared/ui'
+import ProfileHeader from '@/components/profile/ProfileHeader'
+import SettingsSection from '@/components/profile/SettingsSection'
+import EditProfilePopup from '@/components/profile/EditProfilePopup'
+import { useInstallFlow } from '@/components/install/InstallGuide'
 
 export default function ProfilePage() {
   const { t } = useTranslation()
+  const router = useRouter()
+  const queryClient = useQueryClient()
+  const logout = useAuth((s) => s.logout)
+  const { data: user } = useMe()
+  const [editing, setEditing] = useState(false)
+  const install = useInstallFlow()
+
+  if (!user) return null
+  const icon = 'text-brand-text'
+
+  const onLogout = async () => {
+    const ok = await Dialog.confirm({
+      content: t('profile.logoutConfirm'),
+      confirmText: <span className="text-danger">{t('profile.logout')}</span>,
+      cancelText: t('common.cancel'),
+    })
+    if (!ok) return
+    logout()
+    queryClient.clear()
+    router.replace('/login')
+  }
 
   return (
-    <div className="min-h-screen bg-[#F5F4FC] dark:bg-[#13111F] pb-24">
-      <ProfileHeader
-        firstName={user.firstName}
-        lastName={user.lastName}
-        phone={user.phone}
-        registeredAt={user.registeredAt}
-        avatar={user.avatar}
-      />
-      <div className="px-5 mt-5 flex flex-col gap-4">
-        <AccountSection
-          firstName={user.firstName}
-          lastName={user.lastName}
-          phone={user.phone}
-        />
-        <SubscriptionCard />
+    <>
+      <ProfileHeader user={user} />
+      <div className="mt-5 flex flex-col gap-4 px-4">
+        <Section title={t('profile.account')}>
+          <List className="section-list">
+            <List.Item prefix={<FiUser className={icon} size={17} />} extra={user.firstName}>
+              {t('profile.firstName')}
+            </List.Item>
+            <List.Item prefix={<FiBookOpen className={icon} size={17} />} extra={user.lastName}>
+              {t('profile.lastName')}
+            </List.Item>
+            <List.Item prefix={<FiPhone className={icon} size={17} />} extra={formatPhone(user.phone)}>
+              {t('profile.phone')}
+            </List.Item>
+            <List.Item prefix={<FiEdit2 className={icon} size={17} />} arrow onClick={() => setEditing(true)}>
+              {t('profile.editProfile')}
+            </List.Item>
+          </List>
+        </Section>
+
+        <div className="flex items-center justify-between bg-hero rounded-2xl p-4">
+          <div className="flex items-center gap-3">
+            <FiCreditCard className="text-white/70" size={22} />
+            <div>
+              <p className="text-xs uppercase tracking-widest text-white/70">{t('profile.currentPlan')}</p>
+              <p className="mt-0.5 font-display text-base font-bold text-white">{t('profile.free')}</p>
+            </div>
+          </div>
+          <button
+            onClick={() => Toast.show({ content: t('profile.upgradeSoon') })}
+            className="rounded-xl bg-white px-4 py-2 text-sm font-semibold text-[#4A3FA0]"
+          >
+            {t('profile.upgrade')}
+          </button>
+        </div>
+
         <SettingsSection />
-        <InfoSection />
+
+        <Section title={t('profile.info')}>
+          <List className="section-list">
+            {install.mode && install.mode !== 'installed' && (
+              <List.Item
+                prefix={<FiSmartphone className={icon} size={17} />}
+                description={t('install.profileHint')}
+                arrow
+                onClick={install.start}
+              >
+                {t('install.profileItem')}
+              </List.Item>
+            )}
+            <List.Item prefix={<FiInfo className={icon} size={17} />} arrow onClick={() => router.push('/profile/about')}>
+              {t('profile.about')}
+            </List.Item>
+            <List.Item prefix={<FiMessageCircle className={icon} size={17} />} arrow onClick={() => router.push('/profile/faq')}>
+              {t('profile.faq')}
+            </List.Item>
+            <List.Item prefix={<FiAlertCircle className={icon} size={17} />} arrow onClick={() => router.push('/profile/feedback?type=bug')}>
+              {t('profile.report')}
+            </List.Item>
+            <List.Item
+              prefix={<FiMail className={icon} size={17} />}
+              description={t('profile.contactText')}
+              arrow
+              onClick={() => router.push('/profile/feedback?type=question')}
+            >
+              {t('profile.contact')}
+            </List.Item>
+          </List>
+        </Section>
+
         <button
-          className="w-full py-3.5 rounded-2xl text-red-500 font-semibold bg-white dark:bg-[#1C1A2E] flex items-center justify-center gap-2 mb-4"
-          style={{ boxShadow: '0 4px 16px rgba(74,63,160,0.07)' }}
-          onClick={() => {}}
+          onClick={onLogout}
+          className="mb-4 flex w-full items-center justify-center gap-2 glass rounded-2xl py-3 text-sm font-semibold text-danger transition-transform active:scale-[0.98]"
         >
           <FiLogOut size={17} />
           {t('profile.logout')}
         </button>
       </div>
-    </div>
+
+      <EditProfilePopup user={user} visible={editing} onClose={() => setEditing(false)} />
+      {install.sheet}
+    </>
   )
 }
